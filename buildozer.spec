@@ -13,6 +13,7 @@ android.skip_update = True
 android.accept_sdk_license = True
 android.api = 35
 android.minapi = 24
+android.prebuild_install = pip install --no-binary :all: charset_normalizer
 
 [buildozer]
 log_level = 2
