@@ -104,7 +104,7 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
-                - name: Pre-install build-tools 35.0.0
+      - name: Pre-install build-tools 35.0.0
         run: |
           export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
           mkdir -p $ANDROID_HOME
