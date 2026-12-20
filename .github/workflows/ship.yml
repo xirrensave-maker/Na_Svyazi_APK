@@ -119,15 +119,6 @@ jobs:
           mkdir -p $ANDROID_HOME/tools/bin
           ln -sf $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
           chmod +x $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
-          
-      - name: Fix pip inside p4a venv
-        run: |
-          VENV="$HOME/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv"
-          if [ -d "$VENV" ]; then
-            source "$VENV/bin/activate"
-            pip install --upgrade "pip<25"
-            deactivate
-          fi
     
       - name: Build APK
         run: |
