@@ -78,7 +78,7 @@ jobs:
   build-apk:
     needs: detect
     if: needs.detect.outputs.has_python == 'true' && contains(github.event.inputs.targets || 'apk,pip,pages', 'apk')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 180
     steps:
       - name: Checkout
