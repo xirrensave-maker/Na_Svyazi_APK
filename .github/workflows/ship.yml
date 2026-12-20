@@ -94,9 +94,6 @@ jobs:
           head -40 buildozer.spec
           ls -la *.py 2>/dev/null | head -20 || true
 
-      - name: Pull Buildozer image
-        run: docker pull kivy/buildozer:stable
-
       - name: Install Buildozer dependencies
         run: |
           sudo apt-get update
