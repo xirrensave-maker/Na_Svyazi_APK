@@ -97,19 +97,19 @@ jobs:
       - name: Pull Buildozer image
         run: docker pull kivy/buildozer:stable
 
-      - name: Install Buildozer
-  run: |
-    sudo apt-get update
-    sudo apt-get install -y build-essential ccache git libffi-dev \
-      libssl-dev libjpeg-dev zlib1g-dev python3-dev \
-      libsqlite3-dev automake autoconf libtool pkg-config \
-      openjdk-17-jdk unzip
-    pip install --upgrade pip
-    pip install buildozer cython==0.29.36
+      - name: Install Buildozer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential ccache git libffi-dev \
+            libssl-dev libjpeg-dev zlib1g-dev python3-dev \
+            libsqlite3-dev automake autoconf libtool pkg-config \
+            openjdk-17-jdk unzip
+          pip install --upgrade pip
+          pip install buildozer cython==0.29.36
 
-- name: Build APK
-  run: |
-    echo y | buildozer -v android debug
+      - name: Build APK
+        run: |
+          echo y | buildozer -v android debug
       - name: Show APK outputs
         if: always()
         run: |
