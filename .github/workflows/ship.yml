@@ -116,7 +116,10 @@ jobs:
           fi
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses || true
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME "build-tools;35.0.0" "platforms;android-35" || true
-
+          mkdir -p $ANDROID_HOME/tools/bin
+          ln -sf $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
+          chmod +x $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
+    
       - name: Build APK
         run: |
           echo y | buildozer -v android debug
