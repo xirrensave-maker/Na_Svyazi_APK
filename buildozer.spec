@@ -5,7 +5,7 @@ package.domain = org.example
 source.dir = .
 source.include_exts = py,png,jpg,kv,json
 version = 1.0
-requirements = python3==3.13.9,hostpython3==3.13.9,kivy==2.3.1,plyer,requests
+requirements = python3==3.11.9,hostpython3==3.11.9,kivy==2.3.1,plyer,requests
 orientation = portrait
 fullscreen = 0
 android.build_tools_version = 35.0.0
