@@ -97,6 +97,8 @@ jobs:
       - name: Build APK with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         id: buildozer
+        env:
+          DOCKER_BUILDKIT: 0
         with:
           command: buildozer -v android debug
           workdir: .
